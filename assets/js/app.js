@@ -117,7 +117,14 @@
   var pages = {
     "/": function () {
       return '<section class="hero">' +
-        '<div class="hero-photo reveal"><div class="frame"><img src="assets/img/hologram.svg" alt="Abstract cyan wireframe silhouette" width="300" height="360"></div></div>' +
+        '<div class="hero-photo reveal"><div class="frame holo"><img src="assets/img/avatar.jpg" alt="Green wireframe portrait illustration" width="720" height="720">' +
+          '<svg class="holo-fx" viewBox="0 0 100 100" aria-hidden="true">' +
+            '<circle class="ring r1" cx="50" cy="38" r="33"/><circle class="ring r2" cx="50" cy="38" r="38"/>' +
+            '<g class="sparks"><circle cx="50" cy="5" r=".9"/><circle cx="88" cy="38" r=".7"/><circle cx="17" cy="38" r=".7"/></g>' +
+            '<g class="nodes">' + [[22,62],[78,60],[36,80],[64,78],[50,92],[27,95],[74,94],[85,74]].map(function (p, i) {
+              return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r=".8" style="animation-delay:' + (i * 0.45) + 's"/>';
+            }).join("") + "</g></svg>" +
+          '<div class="scan" aria-hidden="true"></div></div></div>' +
         '<div class="hero-text">' +
           '<div class="kicker reveal">&gt; whoami</div>' +
           '<h1 class="hero-name glitch reveal" data-text="' + S.name + '">' + S.name + "</h1>" +
