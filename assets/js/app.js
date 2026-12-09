@@ -117,8 +117,7 @@
   var pages = {
     "/": function () {
       return '<section class="hero">' +
-        '<div class="hero-photo reveal"><div class="frame"><img src="assets/img/profile.jpg" alt="Portrait of Sushyanth Sridhar" width="640" height="746"></div>' +
-        '<div class="scan" aria-hidden="true"></div></div>' +
+        '<div class="hero-photo reveal"><div class="frame"><img src="assets/img/hologram.svg" alt="Abstract cyan wireframe silhouette" width="300" height="360"></div></div>' +
         '<div class="hero-text">' +
           '<div class="kicker reveal">&gt; whoami</div>' +
           '<h1 class="hero-name glitch reveal" data-text="' + S.name + '">' + S.name + "</h1>" +
