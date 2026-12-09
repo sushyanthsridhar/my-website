@@ -17,12 +17,12 @@ window.SITE = {
   cv: "", // optional: put a PDF at assets/cv.pdf and set this to "assets/cv.pdf"
 
   profile:
-    "Ph.D. candidate in Industrial and Systems Engineering (Operations Research) at Virginia Tech, and " +
-    "instructor of ISE 3004 Industrial Cost Control in Spring 2027. My research record includes one manuscript " +
-    "under review, two in preparation, a published review, a patent and four conference presentations. " +
-    "My work centers on cost- and budget-driven optimization, simulation and forecasting, backed by industry " +
-    "experience in repair cost estimation and teaching experience in system dynamics. In the classroom I teach " +
-    "accounting for decision analysis and cost control through applied, data-driven examples.",
+    "Sushyanth Sridhar is a Ph.D. candidate in Industrial and Systems Engineering (Operations Research) at Virginia Tech " +
+    "and the instructor of ISE 3004 Industrial Cost Control for Spring 2027. " +
+    "Sushyanth's research centers on cost- and budget-driven optimization, simulation and machine-learning forecasting, " +
+    "applied to problems ranging from dengue control to portfolio construction and solar-powered cooling. " +
+    "That work has produced a manuscript under review, two in preparation, a published review cited 30+ times, " +
+    "a patent and four conference presentations.",
 
   stats: [
     { value: "1", label: "Manuscript under review" },

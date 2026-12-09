@@ -51,47 +51,45 @@
     return list.slice().sort(function (a, b) { return (b.sort || "").localeCompare(a.sort || ""); });
   }
 
-  /* ---------- nav ---------- */
-  var NAV = [
-    { group: "Profile", items: [
-      { r: "/", label: "Home", ic: "home" },
-      { r: "/education", label: "Education", ic: "edu" },
-      { r: "/experience", label: "Teaching & Industry", ic: "work" }
-    ]},
-    { group: "Research", items: clusters.map(function (c) {
-      return { r: "/research/" + c.id, label: c.title, ic: c.icon, count: c.projects.length };
+  /* ---------- home tiles ---------- */
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  var GROUPS = [
+    { label: "Research", items: clusters.map(function (c) {
+      return { r: "/research/" + c.id, label: c.title, ic: c.icon, meta: plural(c.projects.length, "project") };
     })},
-    { group: "Beyond research", items: [
-      { r: "/writing", label: "Non-Academic Writing", ic: "book", count: S.writing.length }
+    { label: "Non-academic writing", items: [
+      { r: "/writing", label: "Jon Oliver", ic: "book", meta: "Novel · 2021" }
     ]},
-    { group: "Record", items: [
-      { r: "/publications", label: "Publications & Patent", ic: "doc" },
-      { r: "/talks", label: "Presentations", ic: "mic" },
-      { r: "/awards", label: "Awards & Service", ic: "award" },
-      { r: "/skills", label: "Technical Skills", ic: "chip" },
-      { r: "/contact", label: "Contact", ic: "mail" }
+    { label: "Record", items: [
+      { r: "/education", label: "Education", ic: "edu", meta: "Ph.D., M.Eng., B.Tech." },
+      { r: "/experience", label: "Teaching & Industry", ic: "work", meta: plural(S.experience.length, "role") },
+      { r: "/publications", label: "Publications & Patent", ic: "doc", meta: "Manuscripts, review, patent" },
+      { r: "/talks", label: "Presentations", ic: "mic", meta: plural(S.talks.length, "entry").replace("entrys", "entries") },
+      { r: "/awards", label: "Awards & Service", ic: "award", meta: plural(S.awards.length, "item") },
+      { r: "/skills", label: "Technical Skills", ic: "chip", meta: plural(S.skills.length, "area") }
     ]}
   ];
 
-  function renderNav() {
-    document.getElementById("nav").innerHTML = NAV.map(function (g) {
-      return '<div class="nav-group"><div class="nav-label">' + g.group + "</div>" +
-        g.items.map(function (it) {
-          return '<a class="nav-item" href="#' + it.r + '" data-route="' + it.r + '">' + icon(it.ic) +
-            '<span class="nav-text">' + it.label + "</span>" +
-            (it.count ? '<span class="count">' + String(it.count).padStart(2, "0") + "</span>" : "") + "</a>";
-        }).join("") + "</div>";
-    }).join("");
-    document.getElementById("side-links").innerHTML =
-      '<a href="mailto:' + S.email + '" aria-label="Email">' + icon("mail") + "</a>" +
-      '<a href="' + S.linkedin + '" target="_blank" rel="noopener" aria-label="LinkedIn">' + icon("linkedin") + "</a>" +
-      '<a href="' + S.github + '" target="_blank" rel="noopener" aria-label="GitHub">' + icon("github") + "</a>" +
-      (S.cv ? '<a href="' + S.cv + '" target="_blank" rel="noopener" aria-label="CV">' + icon("cv") + "</a>" : "");
+  function tiles(g, gi) {
+    return '<section class="tile-group"><h2 class="section-label">' + g.label + '</h2><div class="tiles">' +
+      g.items.map(function (it, i) {
+        return '<a class="tile reveal" style="--d:' + (i * 50) + 'ms" href="#' + it.r + '">' + icon(it.ic, "tile-ic") +
+          '<span class="tile-title">' + it.label + '</span><span class="tile-meta">' + it.meta + " " + icon("arrow") + "</span></a>";
+      }).join("") + "</div></section>";
+  }
+
+  function contactRow() {
+    return '<div class="contact-row reveal">' +
+      '<a class="chip-btn" href="mailto:' + S.email + '">' + icon("mail") + "<span>" + S.email + "</span></a>" +
+      '<a class="chip-btn" href="' + S.linkedin + '" target="_blank" rel="noopener">' + icon("linkedin") + "<span>LinkedIn</span></a>" +
+      '<a class="chip-btn" href="' + S.github + '" target="_blank" rel="noopener">' + icon("github") + "<span>GitHub</span></a>" +
+      (S.cv ? '<a class="chip-btn" href="' + S.cv + '" target="_blank" rel="noopener">' + icon("cv") + "<span>CV</span></a>" : "") +
+      "</div>";
   }
 
   /* ---------- page parts ---------- */
   function header(kicker, title, sub) {
-    return '<header class="page-head"><div class="kicker">' + kicker + "</div><h1 class=\"glitch\" data-text=\"" +
+    return '<a class="back" href="#/">' + icon("arrow", "flip") + ' Home</a><header class="page-head"><div class="kicker">' + kicker + "</div><h1 class=\"glitch\" data-text=\"" +
       title.replace(/"/g, "&quot;") + '">' + title + "</h1>" + (sub ? '<p class="lede">' + sub + "</p>" : "") + "</header>";
   }
 
@@ -128,22 +126,10 @@
         '<div class="hero-text">' +
           '<h1 class="hero-name glitch reveal" data-text="' + S.name + '">' + S.name + "</h1>" +
           '<p class="hero-role reveal"><span>Ph.D. Candidate</span><span>Industrial &amp; Systems Engineering</span></p>' +
+          contactRow() +
         "</div></section>" +
-        '<section class="panel reveal"><div class="panel-label">// profile</div><p class="profile">' + S.profile + "</p></section>" +
-        '<section class="stats">' + S.stats.map(function (s, i) {
-          return '<div class="stat reveal" style="--d:' + i * 60 + 'ms"><span class="sv">' + s.value + '</span><span class="sl">' + s.label + "</span></div>";
-        }).join("") + "</section>" +
-        '<section><div class="section-label">// research clusters</div><div class="clusters">' +
-          clusters.map(function (c, i) {
-            return '<a class="cluster reveal" style="--d:' + i * 70 + 'ms" href="#/research/' + c.id + '">' +
-              '<span class="cl-code">' + c.code + "</span>" + icon(c.icon, "cl-ic") +
-              "<h3>" + c.title + "</h3><p>" + c.blurb + "</p>" +
-              '<span class="cl-foot">' + c.projects.length + " project" + (c.projects.length > 1 ? "s" : "") + " " + icon("arrow") + "</span></a>";
-          }).join("") +
-          '<a class="cluster reveal" style="--d:' + clusters.length * 70 + 'ms" href="#/writing"><span class="cl-code">05</span>' + icon("book", "cl-ic") +
-            "<h3>Non-Academic Writing</h3><p>Fiction: the psychological and historical thriller <i>Jon Oliver</i> (Notion Press, 2021).</p>" +
-            '<span class="cl-foot">1 book ' + icon("arrow") + "</span></a>" +
-        "</div></section>";
+        '<section class="panel reveal bio"><p class="profile">' + S.profile + "</p></section>" +
+        GROUPS.map(tiles).join("");
     },
 
     "/education": function () {
@@ -251,12 +237,6 @@
     var title = (main.querySelector("h1") || {}).textContent || S.name;
     document.title = r === "/" ? S.name + " · Operations Research & Machine Learning" : title + " · " + S.name;
 
-    document.querySelectorAll(".nav-item").forEach(function (a) {
-      var on = a.getAttribute("data-route") === r;
-      a.classList.toggle("active", on);
-      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-    });
-    closeMenu();
     window.scrollTo(0, 0);
     reveal();
   }
@@ -275,24 +255,8 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
-  /* ---------- mobile menu ---------- */
-  var btn = document.querySelector(".menu-btn");
-  function closeMenu() {
-    document.body.classList.remove("menu-open");
-    btn.setAttribute("aria-expanded", "false");
-    btn.setAttribute("aria-label", "Open menu");
-  }
-  btn.addEventListener("click", function () {
-    var open = document.body.classList.toggle("menu-open");
-    btn.setAttribute("aria-expanded", String(open));
-    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  });
-  document.querySelector(".scrim").addEventListener("click", closeMenu);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
-
   document.querySelector(".skip").addEventListener("click", function (e) { e.preventDefault(); main.focus(); });
 
-  renderNav();
   window.addEventListener("hashchange", render);
   render();
 })();
