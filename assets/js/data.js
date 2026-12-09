@@ -17,12 +17,12 @@ window.SITE = {
   cv: "", // optional: put a PDF at assets/cv.pdf and set this to "assets/cv.pdf"
 
   profile:
-    "Ph.D. candidate in Industrial and Systems Engineering (Operations Research) at Virginia Tech, " +
-    "with preliminary examination passed, GTA experience in an undergraduate ISE course, and a research " +
-    "record of one manuscript under review, two in preparation, a published review, a patent and four " +
-    "conference presentations. My work centers on cost- and budget-driven optimization, simulation and " +
-    "forecasting, backed by industry experience in repair cost estimation. I am keen to teach accounting " +
-    "for decision analysis and cost control to ISE and ME undergraduates through applied, data-driven examples.",
+    "Ph.D. candidate in Industrial and Systems Engineering (Operations Research) at Virginia Tech, and " +
+    "instructor of ISE 3004 Industrial Cost Control in Spring 2027. My research record includes one manuscript " +
+    "under review, two in preparation, a published review, a patent and four conference presentations. " +
+    "My work centers on cost- and budget-driven optimization, simulation and forecasting, backed by industry " +
+    "experience in repair cost estimation and teaching experience in system dynamics. In the classroom I teach " +
+    "accounting for decision analysis and cost control through applied, data-driven examples.",
 
   stats: [
     { value: "1", label: "Manuscript under review" },
@@ -68,6 +68,17 @@ window.SITE = {
   ],
 
   experience: [
+    {
+      title: "Instructor, ISE 3004 Industrial Cost Control",
+      org: "Grado Department of ISE, Virginia Tech · 3 credits",
+      when: "Spring 2027",
+      bullets: [
+        "Instructor of record for an undergraduate course on financial, cost and activity-based accounting, cost control and the interpretation of accounting information for decision analysis.",
+        "Topics: cost concepts, financial reports, budgeting, cost allocation and activity-based costing, job and process costing, standard costs, variance analysis and performance measurement.",
+        "Designed a team project in which students build an activity-based costing model from a manufacturer's operating records, with every team given a different data set.",
+        "Runs on my own lecture notes, slides and weekly worked practice problems, with no required textbook."
+      ]
+    },
     {
       title: "Graduate Teaching Assistant, ISE 4804 System Dynamics Modeling",
       org: "Grado Department of ISE, Virginia Tech (Instructor: Dr. Niyousha Hosseinichimeh)",
@@ -214,8 +225,23 @@ window.SITE = {
       title: "Portfolio & Financial Optimization",
       icon: "chart",
       blurb:
-        "Simulation-based study of portfolio construction: when does equal weighting really beat value weighting?",
+        "Cost control, accounting for decisions, and simulation-based study of portfolio construction.",
       projects: [
+        {
+          title: "Teaching: ISE 3004 Industrial Cost Control",
+          sort: "2027-01",
+          when: "Spring 2027",
+          status: "Instructor · Virginia Tech",
+          tags: ["Cost accounting", "Activity-based costing", "Teaching"],
+          summary:
+            "An undergraduate course on financial, cost and activity-based accounting, with emphasis on using accounting information for decision analysis and cost control.",
+          bullets: [
+            "Covers cost behavior, financial statements, budgeting, cost allocation, job and process costing, standard costs, variance analysis and performance measurement.",
+            "Team project: build an activity-based costing model for a manufacturer that currently assigns all overhead on a single rate."
+          ],
+          metric: { value: "ABC", label: "costing project" },
+          links: {}
+        },
         {
           title: "Equal- vs. Value-Weighted Portfolios: Extension of Qin and Singal (2022)",
           sort: "2026-10",

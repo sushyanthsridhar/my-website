@@ -160,7 +160,7 @@
     },
 
     "/experience": function () {
-      return header("// experience", "Teaching & Industry", "Classroom and shop-floor experience in cost, quality and systems thinking.") +
+      return header("// experience", "Teaching & Industry", "Teaching cost control and system dynamics, plus shop-floor experience in repair cost estimation.") +
         S.experience.map(function (x, i) {
           return '<article class="card reveal" style="--d:' + i * 80 + 'ms"><div class="card-top"><span class="when">' + x.when + "</span></div>" +
             "<h2>" + x.title + '</h2><div class="org">' + x.org + "</div><ul>" +
