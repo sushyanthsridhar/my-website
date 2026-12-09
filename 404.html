@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting… · Sushyanth Sridhar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Send any unknown path back to the site root (works on any GitHub Pages base path).
+    var base = location.pathname.split("/").filter(Boolean)[0];
+    location.replace(location.hostname.endsWith("github.io") && base ? "/" + base + "/" : "/");
+  </script>
+  <style>body{background:#0a0e14;color:#e8fbff;font-family:monospace;display:grid;place-items:center;height:100vh;margin:0}a{color:#5ad1e6}</style>
+</head>
+<body><p>Signal lost. <a href="./">Return home</a></p></body>
+</html>
