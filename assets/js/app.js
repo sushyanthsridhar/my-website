@@ -128,7 +128,7 @@
           '<p class="hero-role reveal"><span>Ph.D. Candidate</span><span>Industrial &amp; Systems Engineering, Virginia Tech</span></p>' +
           contactRow() +
         "</div></section>" +
-        '<section class="panel reveal bio"><p class="profile">' + S.profile + "</p></section>" +
+        '<section class="panel reveal bio"><p class="profile topics">' + S.profile.split(" / ").map(function (t) { return "<span>" + t + "</span>"; }).join(' <i aria-hidden="true">/</i> ') + "</p></section>" +
         GROUPS.map(tiles).join("");
     },
 

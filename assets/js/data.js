@@ -16,10 +16,12 @@ window.SITE = {
   github: "https://github.com/sushyanthsridhar",
   cv: "", // optional: put a PDF at assets/cv.pdf and set this to "assets/cv.pdf"
 
+  // Homepage bio: topics separated by " / "
   profile:
-    "Sushyanth Sridhar turns messy real-world data into decisions: where to fight an outbreak, " +
-    "how to run a farm, how to weight a portfolio. A mechanical engineer turned optimizer, " +
-    "and a published novelist on the side.",
+    "Resource Allocation / Facility Location / Vehicle Routing / Production Scheduling / " +
+    "Mixed-Integer & Stochastic Programming / Benders Decomposition / Metaheuristics / " +
+    "Machine Learning / Neural Networks / Time-Series Forecasting / Portfolio Optimization / " +
+    "Activity-Based Costing / Cost Control",
 
   stats: [
     { value: "1", label: "Manuscript under review" },

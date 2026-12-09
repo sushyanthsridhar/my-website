@@ -196,7 +196,9 @@ main { min-height: calc(100vh - 60px); outline: none; }
 .chip-btn:hover { border-color: var(--accent); color: var(--text); background: rgba(127, 224, 168, 0.14); box-shadow: 0 0 14px var(--accent-glow); }
 
 /* bio */
-.bio .profile { font-size: 17px; line-height: 1.75; margin: 0; }
+.bio .profile { font-size: 17px; line-height: 1.9; margin: 0; }
+.topics span { white-space: nowrap; }
+.topics i { font-style: normal; color: var(--accent); margin: 0 .25em; text-shadow: 0 0 8px var(--accent-glow); }
 
 /* square tiles */
 .tile-group { margin-top: 40px; }
@@ -334,6 +336,8 @@ main { min-height: calc(100vh - 60px); outline: none; }
 @media (max-width: 600px) {
   body { font-size: 15px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .topics span { white-space: normal; }
+  .bio .profile { font-size: 15px; }
   .tile { padding: 14px; }
   .tile-title { font-size: 15px; }
   .tile-ic { width: 28px; height: 28px; }
