@@ -71,7 +71,7 @@ window.SITE = {
     {
       title: "Instructor, ISE 3004 Industrial Cost Control",
       org: "Grado Department of ISE, Virginia Tech · 3 credits",
-      when: "Spring 2027",
+      when: "Dec 25, 2026 – May 5, 2027",
       bullets: [
         "Instructor of record for an undergraduate course on financial, cost and activity-based accounting, cost control and the interpretation of accounting information for decision analysis.",
         "Topics: cost concepts, financial reports, budgeting, cost allocation and activity-based costing, job and process costing, standard costs, variance analysis and performance measurement.",
@@ -230,7 +230,7 @@ window.SITE = {
         {
           title: "Teaching: ISE 3004 Industrial Cost Control",
           sort: "2027-01",
-          when: "Spring 2027",
+          when: "Dec 25, 2026 – May 5, 2027",
           status: "Instructor · Virginia Tech",
           tags: ["Cost accounting", "Activity-based costing", "Teaching"],
           summary:
