@@ -242,7 +242,7 @@
   }
 
   function footer() {
-    return '<footer class="foot"><span>© ' + new Date().getFullYear() + " " + S.name + "</span><span>// built with plain HTML, CSS & JS</span></footer>";
+    return '<footer class="foot"><span>© ' + new Date().getFullYear() + " " + S.name + "</span></footer>";
   }
 
   /* ---------- effects ---------- */
