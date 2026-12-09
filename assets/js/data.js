@@ -9,7 +9,7 @@
  */
 window.SITE = {
   name: "Sushyanth Sridhar",
-  role: "Ph.D. Candidate · Industrial & Systems Engineering (Operations Research)",
+  role: "Ph.D. Candidate · Industrial & Systems Engineering",
   affiliation: "Virginia Tech · Blacksburg, Virginia",
   email: "sushyanthsridhar@gmail.com",
   linkedin: "https://www.linkedin.com/in/sushyanthsridhar",

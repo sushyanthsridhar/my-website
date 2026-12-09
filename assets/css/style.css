@@ -186,7 +186,7 @@ main { margin-left: var(--side); min-height: 100vh; outline: none; }
 .lnk .ic { width: 15px; height: 15px; }
 
 /* hero */
-.hero { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; margin-bottom: 20px; }
+.hero { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; margin: 12px 0 28px; }
 .hero-photo { position: relative; }
 .frame {
   position: relative; padding: 8px; border: 1px solid var(--line-strong);
@@ -217,13 +217,10 @@ main { margin-left: var(--side); min-height: 100vh; outline: none; }
 @keyframes twinkle { 0%, 100% { opacity: 0; } 45% { opacity: .95; } }
 @keyframes breathe { 0%, 100% { filter: brightness(1) drop-shadow(0 0 0 transparent); } 50% { filter: brightness(1.18) drop-shadow(0 0 10px rgba(127, 224, 168, 0.35)); } }
 @keyframes flicker { 0%, 100% { opacity: 1; } 92% { opacity: 1; } 92.5% { opacity: .82; } 93% { opacity: 1; } 96% { opacity: .9; } 96.4% { opacity: 1; } }
-.hero-name { font-size: clamp(30px, 5vw, 54px); font-weight: 900; line-height: 1.08; text-shadow: 0 0 26px rgba(127, 224, 168, 0.3); }
-.hero-role { color: var(--accent); margin: 14px 0 4px; font-size: 17px; }
-.hero-aff { color: var(--muted); margin: 0; font-size: 14px; }
-.typed { min-height: 1.6em; color: var(--text); margin: 16px 0 0; font-size: 15px; }
-.typed::after { content: "▌"; color: var(--accent); animation: blink 1s steps(1) infinite; margin-left: 2px; }
-@keyframes blink { 50% { opacity: 0; } }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero-name { font-size: clamp(32px, 5vw, 58px); font-weight: 900; line-height: 1.05; text-shadow: 0 0 26px rgba(127, 224, 168, 0.3); }
+.hero-role { display: flex; flex-direction: column; gap: 4px; margin: 22px 0 0; padding-left: 16px; border-left: 2px solid var(--accent); font-size: 18px; }
+.hero-role span:first-child { color: var(--accent); }
+.hero-role span:last-child { color: var(--muted); }
 .btn {
   display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px;
   font-family: var(--head); font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
@@ -353,8 +350,10 @@ main { margin-left: var(--side); min-height: 100vh; outline: none; }
 
   main { margin-left: 0; }
   .page { padding: 32px 20px 24px; }
-  .hero { grid-template-columns: 1fr; gap: 28px; text-align: left; }
-  .hero-photo { max-width: 280px; }
+  .hero { grid-template-columns: 1fr; gap: 26px; justify-items: center; text-align: center; margin-top: 0; }
+  .hero-photo { width: min(300px, 80vw); }
+  .hero-role { border-left: 0; padding-left: 0; align-items: center; margin-top: 14px; font-size: 16px; }
+  .hero-role::before { content: ""; width: 48px; height: 2px; background: var(--accent); margin: 0 auto 10px; box-shadow: 0 0 8px var(--accent); }
   .two-col { grid-template-columns: 1fr; }
 }
 

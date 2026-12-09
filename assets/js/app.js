@@ -126,15 +126,8 @@
             }).join("") + "</g></svg>" +
           '<div class="scan" aria-hidden="true"></div></div></div>' +
         '<div class="hero-text">' +
-          '<div class="kicker reveal">&gt; whoami</div>' +
           '<h1 class="hero-name glitch reveal" data-text="' + S.name + '">' + S.name + "</h1>" +
-          '<p class="hero-role reveal">' + S.role + "</p>" +
-          '<p class="hero-aff reveal">' + S.affiliation + " · Advisor: Dr. Esra Büyüktahtakın Toy</p>" +
-          '<p class="typed reveal" id="typed" aria-hidden="true"></p>' +
-          '<div class="cta reveal">' +
-            '<a class="btn primary" href="#/research/' + clusters[0].id + '">Explore research ' + icon("arrow") + "</a>" +
-            '<a class="btn" href="#/contact">Get in touch</a>' +
-          "</div>" +
+          '<p class="hero-role reveal"><span>Ph.D. Candidate</span><span>Industrial &amp; Systems Engineering</span></p>' +
         "</div></section>" +
         '<section class="panel reveal"><div class="panel-label">// profile</div><p class="profile">' + S.profile + "</p></section>" +
         '<section class="stats">' + S.stats.map(function (s, i) {
@@ -242,7 +235,6 @@
 
   /* ---------- router ---------- */
   var main = document.getElementById("main");
-  var typedTimer;
 
   function currentRoute() {
     var h = location.hash || "#/";
@@ -267,7 +259,6 @@
     closeMenu();
     window.scrollTo(0, 0);
     reveal();
-    if (r === "/") typeLoop();
   }
 
   function footer() {
@@ -282,31 +273,6 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
     }, { threshold: 0.08 });
     els.forEach(function (e) { io.observe(e); });
-  }
-
-  var PHRASES = [
-    "optimizing under uncertainty",
-    "forecasting mosquito-borne disease",
-    "LLM-guided equation discovery",
-    "Monte Carlo portfolio simulation",
-    "solar-powered thermoelectric cooling"
-  ];
-  function typeLoop() {
-    clearTimeout(typedTimer);
-    var el = document.getElementById("typed");
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = "> " + PHRASES[0]; return; }
-    var p = 0, i = 0, del = false;
-    (function step() {
-      if (!document.body.contains(el)) return;
-      var word = PHRASES[p];
-      i += del ? -1 : 1;
-      el.textContent = "> " + word.slice(0, i);
-      var wait = del ? 28 : 55;
-      if (!del && i === word.length) { del = true; wait = 1600; }
-      else if (del && i === 0) { del = false; p = (p + 1) % PHRASES.length; wait = 300; }
-      typedTimer = setTimeout(step, wait);
-    })();
   }
 
   /* ---------- mobile menu ---------- */
