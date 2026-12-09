@@ -57,9 +57,6 @@
     { label: "Research", items: clusters.map(function (c) {
       return { r: "/research/" + c.id, label: c.title, ic: c.icon, meta: plural(c.projects.length, "project") };
     })},
-    { label: "Non-academic writing", items: [
-      { r: "/writing", label: "Jon Oliver", ic: "book", meta: "Novel · 2021" }
-    ]},
     { label: "Record", items: [
       { r: "/education", label: "Education", ic: "edu", meta: "Ph.D., M.Eng., B.Tech." },
       { r: "/experience", label: "Teaching & Industry", ic: "work", meta: plural(S.experience.length, "role") },
@@ -67,6 +64,9 @@
       { r: "/talks", label: "Presentations", ic: "mic", meta: plural(S.talks.length, "entry").replace("entrys", "entries") },
       { r: "/awards", label: "Awards & Service", ic: "award", meta: plural(S.awards.length, "item") },
       { r: "/skills", label: "Technical Skills", ic: "chip", meta: plural(S.skills.length, "area") }
+    ]},
+    { label: "Non-academic writing", items: [
+      { r: "/writing", label: "Jon Oliver", ic: "book", meta: "Novel · 2021" }
     ]}
   ];
 
@@ -125,7 +125,7 @@
           '<div class="scan" aria-hidden="true"></div></div></div>' +
         '<div class="hero-text">' +
           '<h1 class="hero-name glitch reveal" data-text="' + S.name + '">' + S.name + "</h1>" +
-          '<p class="hero-role reveal"><span>Ph.D. Candidate</span><span>Industrial &amp; Systems Engineering</span></p>' +
+          '<p class="hero-role reveal"><span>Ph.D. Candidate</span><span>Industrial &amp; Systems Engineering, Virginia Tech</span></p>' +
           contactRow() +
         "</div></section>" +
         '<section class="panel reveal bio"><p class="profile">' + S.profile + "</p></section>" +
@@ -254,6 +254,21 @@
     }, { threshold: 0.08 });
     els.forEach(function (e) { io.observe(e); });
   }
+
+  /* ---------- icon glitch: fires on every second hover ---------- */
+  var hovers = new WeakMap();
+  document.addEventListener("mouseover", function (e) {
+    var ic = e.target.closest && e.target.closest(".ic");
+    if (!ic || (e.relatedTarget && ic.contains(e.relatedTarget))) return;
+    var n = (hovers.get(ic) || 0) + 1;
+    hovers.set(ic, n);
+    if (n % 2 === 0) {
+      ic.classList.remove("glitching");
+      void ic.getBoundingClientRect();
+      ic.classList.add("glitching");
+      setTimeout(function () { ic.classList.remove("glitching"); }, 700);
+    }
+  });
 
   document.querySelector(".skip").addEventListener("click", function (e) { e.preventDefault(); main.focus(); });
 

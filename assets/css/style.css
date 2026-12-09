@@ -348,3 +348,42 @@ main { min-height: calc(100vh - 60px); outline: none; }
   .clusters { grid-template-columns: 1fr; }
   .lnk span { display: inline; }
 }
+
+/* ============ Moving borders: a light runs around every rectangle ============ */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.card, .panel, .tile, .chip-btn, .pubs li, .metric, .frame, .btn, .lnk {
+  --fill: #191f1f;
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(var(--fill), var(--fill)) padding-box,
+    conic-gradient(from var(--a), var(--line) 0deg 200deg, var(--accent-dim) 260deg, var(--accent) 320deg, #f2fff8 345deg, var(--line) 360deg) border-box !important;
+  animation: orbit 7s linear infinite;
+}
+.tile { --fill: #1a201f; }
+.tile:hover { --fill: #1e2724; }
+.chip-btn, .lnk { --fill: #171d1c; animation-duration: 5s; }
+.chip-btn:hover, .lnk:hover { --fill: #20302a; }
+.lnk:hover { color: var(--accent); }
+.frame { --fill: #141819; animation-duration: 9s; }
+.btn.primary { --fill: var(--accent); }
+.tiles > :nth-child(2n), .list > :nth-child(2n), .pubs > :nth-child(2n) { animation-delay: -2.3s; }
+.tiles > :nth-child(3n), .list > :nth-child(3n), .pubs > :nth-child(3n) { animation-delay: -4.6s; }
+.tiles > :nth-child(4n) { animation-delay: -1.2s; }
+@keyframes orbit { to { --a: 360deg; } }
+
+/* ============ Icon glitch (every second hover) ============ */
+.ic.glitching { animation: icon-glitch .65s steps(1) 1; }
+@keyframes icon-glitch {
+  0%   { transform: translate(0, 0); filter: drop-shadow(-2px 0 #ff3ea5) drop-shadow(2px 0 var(--accent)); }
+  15%  { transform: translate(-2px, 1px) skewX(-8deg); filter: drop-shadow(2px 0 #ff3ea5) drop-shadow(-2px 0 #59e0ff); }
+  30%  { transform: translate(2px, -1px); filter: drop-shadow(-3px 0 #ff3ea5) drop-shadow(3px 0 var(--accent)); opacity: .6; }
+  45%  { transform: translate(-1px, 0) skewX(10deg); filter: drop-shadow(3px 0 #59e0ff) drop-shadow(-1px 0 #ff3ea5); opacity: 1; }
+  60%  { transform: translate(1px, 2px); filter: drop-shadow(-2px 0 var(--accent)) drop-shadow(2px 0 #ff3ea5); }
+  80%  { transform: translate(0, -1px) skewX(-4deg); filter: drop-shadow(1px 0 #ff3ea5); }
+  100% { transform: none; filter: none; }
+}
+.ic.flip.glitching { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .panel, .tile, .chip-btn, .pubs li, .metric, .frame, .btn, .lnk { animation: none; }
+}
